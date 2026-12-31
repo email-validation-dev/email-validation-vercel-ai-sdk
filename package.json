@@ -1,6 +1,6 @@
 {
   "name": "@email-validation/ai-sdk",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "description": "A Vercel AI SDK tool that checks whether an email address can receive mail, with the email-validation.org API.",
   "keywords": [
     "ai",
@@ -12,7 +12,7 @@
     "email-validation",
     "email-verification"
   ],
-  "homepage": "https://email-validation.org/",
+  "homepage": "https://email-validation.org/docs/guides/vercel-ai-sdk/",
   "author": "Email Validation LLC <support@email-validation.org>",
   "license": "MIT",
   "type": "module",
@@ -38,7 +38,7 @@
     "ai": ">=6.0.0 <8.0.0"
   },
   "dependencies": {
-    "@email-validation/sdk": "^1.1.0"
+    "@email-validation/sdk": "^1.3.1"
   },
   "repository": {
     "type": "git",

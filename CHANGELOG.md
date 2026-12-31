@@ -3,6 +3,10 @@
 All notable changes to the Vercel AI SDK tool. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses [Semantic Versioning](https://semver.org/).
 
+## [1.1.5] - 2026-12-31
+
+- Security fixes. Please update to 1.1.5.
+
 ## [1.1.4] - 2026-12-26
 
 - A check without an answer, or with one that cannot be read, has `can_retry` false: it may have used a credit.
