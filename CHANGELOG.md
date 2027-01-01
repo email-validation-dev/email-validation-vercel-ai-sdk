@@ -3,6 +3,11 @@
 All notable changes to the Vercel AI SDK tool. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses [Semantic Versioning](https://semver.org/).
 
+## [1.1.6] - 2027-01-01
+
+- The instructions in the download now install the package from npm. No change in the code. Please update to
+  1.1.6.
+
 ## [1.1.5] - 2026-12-31
 
 - Security fixes. Please update to 1.1.5.
