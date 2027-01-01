@@ -3,6 +3,14 @@
 All notable changes to the Vercel AI SDK tool. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses [Semantic Versioning](https://semver.org/).
 
+## [1.1.7] - 2027-01-01
+
+- An answer about another address than the one that was asked is no result: the check ends with the error
+  `unexpected_response`, and nothing is remembered. Before, its verdict was told for the address that was asked. Our
+  API does not send such an answer.
+- A suggested address (`did_you_mean`) may have a domain in any alphabet, such as `bücher.example`. Please update to
+  1.1.7.
+
 ## [1.1.6] - 2027-01-01
 
 - The instructions in the download now install the package from npm. No change in the code. Please update to

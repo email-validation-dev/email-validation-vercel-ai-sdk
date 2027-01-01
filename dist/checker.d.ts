@@ -13,7 +13,7 @@ import { type ToolErrorResult } from './messages.ts';
 export declare const DEFAULT_CHECK_TIMEOUT = 10;
 /** Seconds the tool waits for the answer by default: a few above the check's own limit. */
 export declare const DEFAULT_TIMEOUT = 15;
-export declare const USER_AGENT = "email-validation-ai-sdk/1.1.6 (email-validation-js/1.3.1)";
+export declare const USER_AGENT = "email-validation-ai-sdk/1.1.7 (email-validation-js/1.3.1)";
 export interface CheckerOptions {
     /** Your API key (`ev_live_…`). Default: the `EV_API_KEY` environment variable. */
     apiKey?: string | undefined;

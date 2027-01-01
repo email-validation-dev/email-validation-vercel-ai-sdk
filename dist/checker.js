@@ -44,6 +44,8 @@ export function taggedFetch(origin, base) {
     };
 }
 const DOMAIN = /^(?!.{254})(?:[a-z0-9-]{1,63}\.)+[a-z0-9-]{2,63}$/i;
+/** A domain as a suggestion has it: in ASCII, or in letters, marks and digits of any alphabet that show. */
+const SHOWN = /^(?!.{254})(?!.*\p{Default_Ignorable_Code_Point})(?:[-\u00b7\u30fb\p{L}\p{M}\p{N}]{1,63}\.)+[-\u00b7\u30fb\p{L}\p{M}\p{N}]{2,63}$/u;
 /** What our test address for a typo suggests: the one suggestion of ours with another name. */
 const TEST_SUGGESTION = 'accepted@sandbox.email-validation.org';
 const flag = (v) => typeof v === 'boolean';
@@ -79,7 +81,7 @@ const suggestion = (v, asked) => {
     const own = asked.trim();
     return (at > 1 &&
         addressKey(v.slice(0, at)) === addressKey(own.slice(0, own.lastIndexOf('@') + 1)) &&
-        host(v.slice(at), asked));
+        SHOWN.test(v.slice(at)));
 };
 /** One of our API's words, as the SDK lists them. */
 const oneOf = (words) => (v) => words.includes(v);
@@ -108,7 +110,7 @@ const FORMS = {
 /**
  * The API's result with only the fields our API has, each in its own form (a broken or hostile proxy in front of our
  * API could write anything, for the model to read as an instruction) and without a run of the key. `asked`, the
- * address that was checked, stands in for an `email` that is not it; any other value that is not in its form is null,
+ * address that was checked, stands in for an `email` that our API corrected; any other value that is not in its form is null,
  * which our API itself never sends in `reason`.
  */
 function inOurForm(result, key, asked) {
@@ -120,6 +122,16 @@ function inOurForm(result, key, asked) {
         copy[name] = ours ? value : name === 'email' ? asked : null;
     }
     return copy;
+}
+/**
+ * Whether an answer is about the address that was asked: a verdict on another one, or on none, is no result. With the
+ * reason `normalized` our API took the dots at the ends of the name away.
+ */
+function isAbout(answer, asked) {
+    if (typeof answer.email !== 'string')
+        return false;
+    const bare = (text) => answer.reason === 'normalized' ? text.trim().replace(/^\.+|\.{1,64}(?=@[^@]*$)/g, '') : text.trim();
+    return same(bare(answer.email), bare(asked));
 }
 /** A 200 that is really a result: an object with one of the five public statuses. */
 function isResult(value) {
@@ -175,9 +187,9 @@ export class Checker {
                 timeout: this.#checkTimeout,
                 ...(signal ? { signal } : {}),
             });
-            // a 200 that is not a result (our API sends none) is never shown to the model as one
+            // a 200 that is not a result, or one about another address (our API sends none), is never shown to the model as one
             // a fresh copy per call: a caller that edits its error result never changes the next one
-            if (!isResult(result))
+            if (!isResult(result) || !isAbout(result, email))
                 return { ok: false, error: structuredClone(NOT_A_RESULT) };
             return { ok: true, result: inOurForm(result, this.#key, email) };
         }
